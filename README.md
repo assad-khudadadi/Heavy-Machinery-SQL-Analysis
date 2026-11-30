@@ -4,6 +4,8 @@
 
 This project presents an end-to-end SQL analysis of a heavy machinery sales dataset using Microsoft SQL Server. The workflow covers data documentation, profiling, cleaning, validation, dataset exploration, and business analysis across time, customers, stores, products, sales channels, profitability, geography, and employee performance.
 
+This project uses dummy data for practice. It does not represent actual sales transactions. The CSV files and SQL Server import instructions are available in the [data folder](data/README.md).
+
 The objective is to demonstrate practical data-analyst skills, including:
 
 - Translating business questions into SQL queries
