@@ -164,6 +164,19 @@ Employee rankings by order volume did not always align with rankings by revenue.
 
 ![Employee order and revenue performance comparison](images/31_employee_order_vs_revenue_performance.png)
 
+## Power BI Report
+
+### Revenue Overview
+
+The report shows total revenue, distinct invoice counts, monthly revenue trends, and revenue by sales channel. The trend excludes January 2013 because the data ends on January 2. The KPI cards include all available sales within the selected filters.
+
+![Power BI Revenue Overview](images/powerbi-revenue-overview.png)
+
+### Store Performance
+
+Across all available years, NT780 (Rotterdam) led in revenue at 81.23 million and had the lowest gross margin (16.55%) among the 10 highest-revenue stores. SW245 (Zurich) had the highest gross margin in that group at 17.20%.
+
+![Power BI Store Performance](images/powerbi-store-performance.png)
 ## Repository Structure
 
 ```text
