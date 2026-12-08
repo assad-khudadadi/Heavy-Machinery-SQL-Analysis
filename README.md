@@ -180,6 +180,17 @@ The report shows total revenue, distinct invoice counts, monthly revenue trends,
 Across all available years, NT780 (Rotterdam) led in revenue at 81.23 million and had the lowest gross margin (16.55%) among the 10 highest-revenue stores. SW245 (Zurich) had the highest gross margin in that group at 17.20%.
 
 ![Power BI Store Performance](images/powerbi-store-performance.png)
+
+### Store Profitability Drill-through
+
+Select a year and a store in the revenue chart, then click **View Store Profitability**. The detail page carries over both selections and shows revenue, gross profit, and gross margin by product category, subcategory, and product.
+
+![Store Performance with NT780 selected for 2007 and the drill-through button enabled](images/powerbi-store-performance-drillthrough.png)
+
+![Profitability detail for NT780 in 2007 with the Industrial category expanded](images/powerbi-store-profitability-detail.png)
+
+For NT780 in 2007, OilRigs accounted for **93.96%** of Industrial revenue and **37.04%** of total store revenue. Its gross margin was **8.86%**, compared with **13.82%** for the store overall.
+
 ## Repository Structure
 
 ```text
