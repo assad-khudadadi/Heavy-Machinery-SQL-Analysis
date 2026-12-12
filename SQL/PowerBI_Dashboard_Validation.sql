@@ -172,6 +172,32 @@ WITH StoreTotals AS (
 SELECT
     TotalRevenue,
     TotalCost,
+
+-- 10. Validate revenue by product category with all report filters cleared.
+-- Validate Power BI revenue by product category.
+SELECT
+    pc.CategoryName,
+    SUM(CAST(s.Revenue AS bigint)) AS TotalRevenue
+FROM dbo.HMsales AS s
+INNER JOIN dbo.HMProducts AS p
+    ON p.ProductKey = s.ProductKey
+INNER JOIN dbo.HMProductSubcategory AS ps
+    ON ps.SubCategoryKey = p.SubCategoryKey
+INNER JOIN dbo.HMProductCategory AS pc
+    ON pc.CategoryKey = ps.CategoryKey
+GROUP BY pc.CategoryName
+ORDER BY pc.CategoryName;
+
+-- 11. Validate revenue by customer industry with all report filters cleared.
+-- Validate Power BI revenue by customer industry.
+SELECT
+    c.Industry,
+    SUM(CAST(s.Revenue AS bigint)) AS TotalRevenue
+FROM dbo.HMsales AS s
+INNER JOIN dbo.HMCustomers AS c
+    ON c.CustomerKey = s.CustomerKey
+GROUP BY c.Industry
+ORDER BY c.Industry;
     TotalRevenue - TotalCost AS GrossProfit,
     CAST(
         100.0 * (TotalRevenue - TotalCost) / NULLIF(TotalRevenue, 0)
