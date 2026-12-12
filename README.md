@@ -191,6 +191,14 @@ Select a year and a store in the revenue chart, then click **View Store Profitab
 
 For NT780 in 2007, OilRigs accounted for **93.96%** of Industrial revenue and **37.04%** of total store revenue. Its gross margin was **8.86%**, compared with **13.82%** for the store overall.
 
+#### Dynamic Key Insight
+
+The Key Insight summarizes the highest-revenue product subcategory for the selected store and year. It shows the subcategory’s share of store revenue and compares its gross margin with the store’s overall gross margin.
+
+For NT780 in 2007, OilRigs accounted for **37.04%** of store revenue and had an **8.86%** gross margin. Switching to IT566 in 2008 updated the figures to **19.59%** and **15.53%**, respectively. IT566’s overall gross margin was **16.87%**.
+
+![Dynamic Key Insight for IT566 in 2008](images/powerbi-store-profitability-detail-it566-2008.png)
+
 ## Repository Structure
 
 ```text
