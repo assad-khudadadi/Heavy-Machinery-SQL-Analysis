@@ -247,4 +247,56 @@ FROM RevenueWithTotals
 WHERE CategoryName = 'Industrial'
 ORDER BY Revenue DESC;
 
+-- 13. Validate the Dynamic Key Insight for NT780 in 2007 and IT566 in 2008.
+-- Calculate store totals across all subcategories before selecting the leader.
 
+WITH SubcategoryTotals AS (
+    SELECT
+        s.StoreID,
+        YEAR(s.TransactionDate) AS SalesYear,
+        pc.CategoryName,
+        ps.SubCategoryName,
+        SUM(CAST(s.Revenue AS bigint)) AS Revenue,
+        SUM(CAST(s.Qty AS bigint) * CAST(s.Cost AS bigint)) AS TotalCost
+    FROM dbo.HMsales AS s
+    INNER JOIN dbo.HMProducts AS p
+        ON p.ProductKey = s.ProductKey
+    INNER JOIN dbo.HMProductSubcategory AS ps
+        ON ps.SubCategoryKey = p.SubCategoryKey
+    INNER JOIN dbo.HMProductCategory AS pc
+        ON pc.CategoryKey = ps.CategoryKey
+    WHERE (s.StoreID = 'NT780'
+           AND s.TransactionDate >= '20070101'
+           AND s.TransactionDate <  '20080101')
+       OR (s.StoreID = 'IT566'
+           AND s.TransactionDate >= '20080101'
+           AND s.TransactionDate <  '20090101')
+    GROUP BY
+        s.StoreID, YEAR(s.TransactionDate),
+        pc.CategoryName, ps.SubCategoryName
+),
+RankedSubcategories AS (
+    SELECT
+        *,
+        SUM(Revenue) OVER (PARTITION BY StoreID, SalesYear) AS StoreRevenue,
+        SUM(TotalCost) OVER (PARTITION BY StoreID, SalesYear) AS StoreCost,
+        ROW_NUMBER() OVER (
+            PARTITION BY StoreID, SalesYear
+            ORDER BY Revenue DESC, CategoryName, SubCategoryName
+        ) AS RevenueRank
+    FROM SubcategoryTotals
+)
+SELECT
+    StoreID,
+    SalesYear,
+    SubCategoryName AS TopSubcategory,
+    CAST(100.0 * Revenue / NULLIF(StoreRevenue, 0)
+        AS decimal(6, 2)) AS StoreRevenueSharePct,
+    CAST(100.0 * (Revenue - TotalCost) / NULLIF(Revenue, 0)
+        AS decimal(6, 2)) AS SubcategoryGrossMarginPct,
+    CAST(100.0 * (StoreRevenue - StoreCost) / NULLIF(StoreRevenue, 0)
+        AS decimal(6, 2)) AS StoreGrossMarginPct
+FROM RankedSubcategories
+WHERE RevenueRank = 1
+  AND Revenue > 0
+ORDER BY SalesYear, StoreID;
