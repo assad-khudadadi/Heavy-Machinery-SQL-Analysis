@@ -204,3 +204,47 @@ INNER JOIN dbo.HMCustomers AS c
     ON c.CustomerKey = s.CustomerKey
 GROUP BY c.Industry
 ORDER BY c.Industry;
+
+-- 12. Validate subcategory revenue shares for store NT780 in 2007.
+-- Calculate store and category totals before filtering to Industrial.
+
+WITH SubcategoryRevenue AS (
+    SELECT
+        pc.CategoryName,
+        ps.SubCategoryName,
+        SUM(CAST(s.Revenue AS bigint)) AS Revenue
+    FROM dbo.HMsales AS s
+    INNER JOIN dbo.HMProducts AS p
+        ON p.ProductKey = s.ProductKey
+    INNER JOIN dbo.HMProductSubcategory AS ps
+        ON ps.SubCategoryKey = p.SubCategoryKey
+    INNER JOIN dbo.HMProductCategory AS pc
+        ON pc.CategoryKey = ps.CategoryKey
+    WHERE s.StoreID = 'NT780'
+      AND s.TransactionDate >= '20070101'
+      AND s.TransactionDate <  '20080101'
+    GROUP BY pc.CategoryName, ps.SubCategoryName
+),
+RevenueWithTotals AS (
+    SELECT
+        CategoryName,
+        SubCategoryName,
+        Revenue,
+        SUM(Revenue) OVER () AS StoreRevenue,
+        SUM(Revenue) OVER (PARTITION BY CategoryName) AS CategoryRevenue
+    FROM SubcategoryRevenue
+)
+SELECT
+    SubCategoryName,
+    Revenue,
+    StoreRevenue,
+    CategoryRevenue,
+    CAST(100.0 * Revenue / NULLIF(StoreRevenue, 0) AS decimal(6, 2))
+        AS StoreRevenuePct,
+    CAST(100.0 * Revenue / NULLIF(CategoryRevenue, 0) AS decimal(6, 2))
+        AS ParentRevenuePct
+FROM RevenueWithTotals
+WHERE CategoryName = 'Industrial'
+ORDER BY Revenue DESC;
+
+
