@@ -167,7 +167,8 @@ Employee rankings by order volume did not always align with rankings by revenue.
 ![Employee order and revenue performance comparison](images/31_employee_order_vs_revenue_performance.png)
 
 ## Power BI Report
-[SQL queries used to validate the Power BI report](SQL/PowerBI_Dashboard_Validation.sql)
+- [SQL queries used to validate the Power BI report](SQL/PowerBI_Dashboard_Validation.sql)
+- [Power BI semantic model and DAX measures](docs/power-bi-model.md)
 
 ### Revenue Overview
 
