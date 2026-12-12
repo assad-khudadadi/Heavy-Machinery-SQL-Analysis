@@ -172,6 +172,12 @@ WITH StoreTotals AS (
 SELECT
     TotalRevenue,
     TotalCost,
+    TotalRevenue - TotalCost AS GrossProfit,
+    CAST(
+        100.0 * (TotalRevenue - TotalCost) / NULLIF(TotalRevenue, 0)
+        AS decimal(10, 2)
+    ) AS GrossMarginPct
+FROM StoreTotals;
 
 -- 10. Validate revenue by product category with all report filters cleared.
 -- Validate Power BI revenue by product category.
@@ -198,9 +204,3 @@ INNER JOIN dbo.HMCustomers AS c
     ON c.CustomerKey = s.CustomerKey
 GROUP BY c.Industry
 ORDER BY c.Industry;
-    TotalRevenue - TotalCost AS GrossProfit,
-    CAST(
-        100.0 * (TotalRevenue - TotalCost) / NULLIF(TotalRevenue, 0)
-        AS decimal(10, 2)
-    ) AS GrossMarginPct
-FROM StoreTotals;
